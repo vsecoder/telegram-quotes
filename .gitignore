@@ -6,3 +6,6 @@ dist/
 storybook-static/
 .storybook/
 *-master/
+.vercel/
+
+.vercel

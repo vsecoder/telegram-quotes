@@ -7,13 +7,32 @@
  * registered fonts to cover all glyphs.
  */
 
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
+import { readFileSync, existsSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { dirname, join } from "node:path";
 import type { SatoriOptions } from "satori";
 
 type SatoriFont = SatoriOptions["fonts"][number];
 
-const FONT_DIR = join(process.cwd(), "assets", "fonts");
+/**
+ * Resolve assets/fonts in a way that survives bundling (Vercel) and local dev.
+ * 1. Walk up from this module until we find the `assets/fonts` directory.
+ * 2. Fallback to process.cwd() for normal local invocation.
+ */
+function resolveFontDir(): string {
+  const here = dirname(fileURLToPath(import.meta.url));
+  let cur = here;
+  for (let i = 0; i < 8; i++) {
+    const candidate = join(cur, "assets", "fonts");
+    if (existsSync(candidate)) return candidate;
+    const parent = dirname(cur);
+    if (parent === cur) break;
+    cur = parent;
+  }
+  return join(process.cwd(), "assets", "fonts");
+}
+
+const FONT_DIR = resolveFontDir();
 
 /**
  * Satori deduplicates fonts by (name, weight, style) and keeps only the first,

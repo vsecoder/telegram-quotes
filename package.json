@@ -2,7 +2,7 @@
   "name": "telegram-quotes",
   "version": "0.1.0",
   "private": true,
-  "description": "Render Telegram messages (JSON) into quote images via Express + @vercel/og",
+  "description": "Render Telegram messages (JSON) into quote images via Satori + resvg.",
   "type": "module",
   "engines": {
     "node": ">=18"
@@ -14,13 +14,15 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "docs": "tsx src/scripts/gen-readme.ts",
     "prebuild": "npm run docs",
+    "vercel-build": "tsc -p tsconfig.json",
+    "vercel:dev": "vercel dev",
+    "vercel:deploy": "vercel --prod",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "typecheck:components": "tsc -p tsconfig.components.json"
   },
   "dependencies": {
     "@resvg/resvg-js": "^2.6.2",
-    "@vercel/og": "^0.6.4",
     "express": "^4.19.2",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",

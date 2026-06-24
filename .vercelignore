@@ -1,0 +1,22 @@
+# Vercel-only deploy: keep the bundle lean.
+node_modules
+dist
+.out
+.figma
+storybook-static
+docs/img
+telegram-tt-master
+*.log
+.git
+.github
+README.md
+TODO.md
+CHANGELOG.md
+.storybook
+src/components/*.stories.tsx
+src/components/**/*.stories.tsx
+src/scripts/sample.ts
+src/scripts/base64check.ts
+src/scripts/httpcheck.ts
+src/scripts/gen-readme.ts
+tsconfig.components.json

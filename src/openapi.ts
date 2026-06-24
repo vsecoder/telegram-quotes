@@ -434,7 +434,7 @@ export const openapiDocument: OpenAPIV3.Document = {
     title: "Telegram Quotes API",
     version: "0.1.0",
     description:
-      "Renders Telegram-style messages (JSON) into quote images via @vercel/og.",
+      "Renders Telegram-style messages (JSON) into quote images via Satori + resvg.",
   },
   servers: [{ url: "/", description: "Current host" }],
   tags: [
